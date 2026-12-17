@@ -18,7 +18,7 @@
  *   show_seconds: false
  *   show_date: true
  *   title: ''
- *   language: system            # 'system' | 'it' | 'en'
+ *   language: system            # 'system' | 'it' | 'en' | 'tr'
  *   show_timezones: false
  *   timezones:
  *     - { label: 'New York', tz: 'America/New_York' }
@@ -40,9 +40,9 @@ function wccResolveLanguage(cfgLang, hass) {
     || (hass && hass.language)
     || navigator.language || 'en';
   const s = String(l).toLowerCase();
-  return s.startsWith('it') ? 'it' : 'en';
+  return s.startsWith('it') ? 'it' : s.startsWith('tr') ? 'tr' : 'en';
 }
-const WCC_LOCALE = { it: 'it-IT', en: 'en-GB' };
+const WCC_LOCALE = { it: 'it-IT', en: 'en-GB', tr: 'tr-TR' };
 
 /* ---- 7 segmenti (condivisi tra l'orologio LED e la temperatura LED) ---- */
 // segmenti: a b c d e f g  (cifra larga 50, alta 90)
@@ -1322,7 +1322,7 @@ const WCC_EDITOR_I18N = {
     date_format: 'Date format', df_full: 'Full (weekday dd month yyyy)', df_no_year: 'Without year (weekday dd month)', df_short: 'Short (ddd dd mmm)', df_short_year: 'Short with year (ddd dd mmm yyyy)', df_numeric: 'Numeric (dd/mm/yyyy)', df_day_month: 'Day and month (dd month)',
     date_separator: 'Separator (numeric format)', sep_slash: 'Slash /', sep_dash: 'Dash -', sep_dot: 'Dot .',
     date_color: 'Date color',
-    language: 'Language', lang_system: 'System default', lang_it: 'Italiano', lang_en: 'English',
+    language: 'Language', lang_system: 'System default', lang_it: 'Italiano', lang_en: 'English', lang_tr: 'Türkçe',
     show_timezones: 'Show world clocks',
     tz_detail: 'Zones — dial detail', tz_markers: 'Zones — markers', opt_inherit: 'Same as local',
     tz_slot: 'Zone',
@@ -1358,7 +1358,7 @@ const WCC_EDITOR_I18N = {
     date_format: 'Formato data', df_full: 'Completo (giorno gg mese aaaa)', df_no_year: 'Senza anno (giorno gg mese)', df_short: 'Corto (gio gg mmm)', df_short_year: 'Corto con anno (gio gg mmm aaaa)', df_numeric: 'Numerico (gg/mm/aaaa)', df_day_month: 'Giorno e mese (gg mese)',
     date_separator: 'Separatore (formato numerico)', sep_slash: 'Barra /', sep_dash: 'Trattino -', sep_dot: 'Punto .',
     date_color: 'Colore data',
-    language: 'Lingua', lang_system: 'Come il sistema', lang_it: 'Italiano', lang_en: 'English',
+    language: 'Lingua', lang_system: 'Come il sistema', lang_it: 'Italiano', lang_en: 'English', lang_tr: 'Türkçe',
     show_timezones: 'Mostra gli orologi del mondo',
     tz_detail: 'Fusi — dettaglio quadrante', tz_markers: 'Fusi — stile indici', opt_inherit: 'Come il locale',
     tz_slot: 'Fuso',
@@ -1370,6 +1370,42 @@ const WCC_EDITOR_I18N = {
     background_inset: 'Margine sfondo (px)',
     light_text: 'Testo chiaro (per sfondi scuri)',
     overlay: 'Velo sull\'immagine', ov_light: 'Più chiaro', ov_dark: 'Più scuro',
+  },
+  tr: {
+    grp_general: 'Genel', grp_timezones: 'Dünya saatleri', grp_appearance: 'Arka plan', grp_interaction: 'Etkileşim', grp_weather: 'Hava durumu', weather_entity: 'Hava durumu varlığı',
+    weather_hint: 'Yalnızca ek saat dilimi ayarlanmadığında dijital saatin yanında gösterilir.',
+    tap_behavior: 'Dokunma eylemi', hold_behavior: 'Basılı tutma eylemi', double_tap_behavior: 'Çift dokunma eylemi',
+    grp_clock: 'Saat', grp_dial: 'Kadran (analog)', grp_datetime: 'Saat ve tarih', grp_fine: 'Öğe konumu', grp_dial_digital: 'Kadran (dijital)',
+    digital_style: 'Dijital stil', ds_plain: 'Normal', ds_card: 'Kutular', ds_led: 'LED',
+    pos_hours: 'Saat konumu', pos_minutes: 'Dakika konumu', pos_colon: 'İki nokta konumu', pos_tail: 'Saniye / AM-PM konumu',
+    title: 'Başlık (isteğe bağlı)',
+    clock_style: 'Saat stili', cs_digital: 'Dijital', cs_analog: 'Analog',
+    layout: 'Yerleşim', lay_column: 'Yerel saat üstte, diğer saatler altta', lay_row: 'Yan yana, yerel saat ortada', lay_split: 'Yerel saat solda, diğer saatler sağda',
+    size: 'Boyut', sz_small: 'Küçük', sz_medium: 'Orta', sz_large: 'Büyük', sz_xlarge: 'Çok büyük',
+    bold: 'Kalın yazı',
+    dial_detail: 'Kadran ayrıntısı', dd_quarters: 'Çeyrekler (12·3·6·9)', dd_hours: 'Saatler', dd_minutes: 'Tam (dakikalar)',
+    dial_markers: 'İşaretler', dm_ticks: 'Çizgiler', dm_dots: 'Noktalar', dm_numbers: 'Rakamlar', dm_roman: 'Roma rakamları', dm_none: 'Yok (sade)',
+    dm_disc: 'Daire içinde rakamlar',
+    dial_color: 'Kadran rengi', time_color: 'Saat rengi',
+    time_format: 'Saat biçimi', tf_24: '24 saat', tf_12: '12 saat (AM/PM)',
+    show_seconds: 'Saniyeleri göster', show_date: 'Tarihi göster',
+    tz_seconds: 'Diğer saat dilimlerinde saniyeleri göster',
+    date_position: 'Tarih konumu', dp_above: 'Üstte', dp_below: 'Altta',
+    date_format: 'Tarih biçimi', df_full: 'Tam (haftanın günü gg ay yyyy)', df_no_year: 'Yıl olmadan (haftanın günü gg ay)', df_short: 'Kısa (gün gg ay)', df_short_year: 'Yıl ile kısa (gün gg ay yyyy)', df_numeric: 'Sayısal (gg/aa/yyyy)', df_day_month: 'Gün ve ay (gg ay)',
+    date_separator: 'Ayırıcı (sayısal biçim)', sep_slash: 'Eğik çizgi /', sep_dash: 'Tire -', sep_dot: 'Nokta .',
+    date_color: 'Tarih rengi',
+    language: 'Dil', lang_system: 'Sistem varsayılanı', lang_it: 'Italiano', lang_en: 'English', lang_tr: 'Türkçe',
+    show_timezones: 'Dünya saatlerini göster',
+    tz_detail: 'Diğer saatler - kadran ayrıntısı', tz_markers: 'Diğer saatler - işaretler', opt_inherit: 'Yerel saat ile aynı',
+    tz_slot: 'Saat dilimi',
+    tz_hint: 'Yan yana en fazla iki ek saat dilimi gösterilir.',
+    tz_place: 'Konum', tz_zone: 'Saat dilimi (IANA, ör. Europe/Istanbul)',
+    transparent: 'Şeffaf arka plan',
+    background_image: 'Arka plan görseli (URL veya /local/ yolu)',
+    background_css: 'Arka plan (renk / CSS renk geçişi)',
+    background_inset: 'Arka plan iç boşluğu (px)',
+    light_text: 'Açık renk metin (koyu arka planlar için)',
+    overlay: 'Görsel kaplaması', ov_light: 'Daha açık', ov_dark: 'Daha koyu',
   },
 };
 
@@ -1481,6 +1517,7 @@ class WorldClockCardEditor extends HTMLElement {
         { value: 'system', label: this.t('lang_system') },
         { value: 'it', label: this.t('lang_it') },
         { value: 'en', label: this.t('lang_en') },
+        { value: 'tr', label: this.t('lang_tr') },
       ]) },
     ];
     const labels = {

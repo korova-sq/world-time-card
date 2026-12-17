@@ -94,7 +94,7 @@ type: custom:world-time-card
 | `clock_style` | string | `digital` | `digital` or `analog` |
 | `size` | string | `medium` | `small`, `medium`, `large`, `xlarge` |
 | `bold` | boolean | `true` | Bold text for time, date, title and zone names |
-| `language` | string | `system` | `system`, `it`, `en` (affects date & names) |
+| `language` | string | `system` | `system`, `it`, `en`, `tr` (affects date & names) |
 | `layout` | string | `row` | `row` (local centered) or `split` (local left, zones right) |
 | `time_format` | string | `24` | `24` or `12` (AM/PM) |
 | `dial_color` | color | — | **Dial color**: analog dial fill; digital `card` style: box color |
@@ -454,7 +454,7 @@ If you enjoy this card and want to say thanks, a coffee is always welcome!
 ## 🤝 Contributing
 
 Issues, ideas and pull requests are welcome. Translations are especially appreciated —
-the editor currently ships with English and Italian.
+the editor currently ships with English, Italian and Turkish.
 
 ---
 
