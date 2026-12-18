@@ -1,7 +1,7 @@
 /**
  * World Time Card
  * https://github.com/korova-sq/world-time-card
- * Version: 1.3.0
+ * Version: 1.3.1
  *
  * A clean clock card for Home Assistant: choose a digital or analog clock,
  * an optional localized date, and up to two secondary world-clock time
@@ -2087,7 +2087,7 @@ window.customCards.push({
 });
 
 console.info(
-  '%c WORLD-TIME-CARD %c 1.3.0 ',
+  '%c WORLD-TIME-CARD %c 1.3.1 ',
   'color: white; background: #3b7dd8; font-weight: 700;',
   'color: #3b7dd8; background: #1c1c1c; font-weight: 700;'
 );
